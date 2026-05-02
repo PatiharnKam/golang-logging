@@ -13,7 +13,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	logging "github.com/PatiharnKam/PatiharnKam-logging"
+	logging "github.com/PatiharnKam/golang-logging"
 )
 
 func main() {

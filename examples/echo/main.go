@@ -12,7 +12,7 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	logging "github.com/PatiharnKam/PatiharnKam-logging"
+	logging "github.com/PatiharnKam/golang-logging"
 )
 
 func main() {

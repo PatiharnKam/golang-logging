@@ -1,4 +1,4 @@
-# PatiharnKam-logging
+# golang-logging
 
 Drop-in HTTP logging middleware for Gin and Echo. JSON output, correlation
 ID propagation, sensitive header masking — all preconfigured. No setup, no
