@@ -63,8 +63,8 @@ func main() {
 For every request the middleware emits two JSON log lines to stdout:
 
 ```json
-{"time":"...","level":"INFO","msg":"http_request","X-Correlation-ID":"550e8400-...","method":"POST","path":"/orders","query":"ref=mobile","remote_addr":"203.0.113.5","headers":{"Authorization":"[REDACTED]","Content-Type":"application/json"},"body":"{\"user_id\":\"u123\"}"}
-{"time":"...","level":"INFO","msg":"http_response","X-Correlation-ID":"550e8400-...","status":201,"duration_ms":64,"headers":{"Content-Type":"application/json"},"body":"{\"order_id\":\"o789\"}"}
+{"time":"...","level":"INFO","msg":"http_request","X-Correlation-ID":"550e8400-...","method":"POST","path":"/orders","query":"ref=mobile","remote_addr":"203.0.113.5","headers":{"Authorization":"[REDACTED]","Content-Type":"application/json"},"body":"{"user_id":"u123"}"}
+{"time":"...","level":"INFO","msg":"http_response","X-Correlation-ID":"550e8400-...","status":201,"duration_ms":64,"headers":{"Content-Type":"application/json"},"body":"{"order_id":"o789"}"}
 ```
 
 Plus any business logs your handler emits via `FromContext` — all sharing

@@ -61,14 +61,21 @@ func EchoMiddleware() echo.MiddlewareFunc {
 				req.Body = io.NopCloser(bytes.NewReader(reqBody))
 			}
 
-			reqLog.InfoContext(ctx, "http_request",
+			attrsRequest := []any{
 				"method", req.Method,
 				"path", req.URL.Path,
-				"query", req.URL.RawQuery,
 				"remote_addr", c.RealIP(),
 				"headers", maskHeaders(req.Header),
-				"body", string(reqBody),
-			)
+			}
+			query := req.URL.RawQuery
+			if query != "" {
+				attrsRequest = append(attrsRequest, "query", query)
+			}
+			if body := parseBody(reqBody); body != nil {
+				attrsRequest = append(attrsRequest, "body", body)
+			}
+
+			reqLog.InfoContext(ctx, "http_request", attrsRequest...)
 
 			// Tee the response body into a buffer, then route writes
 			// through that tee while preserving the original writer
@@ -95,7 +102,9 @@ func EchoMiddleware() echo.MiddlewareFunc {
 				"status", status,
 				"duration_ms", duration.Milliseconds(),
 				"headers", maskHeaders(origResp.Header()),
-				"body", buf.String(),
+			}
+			if body := parseBody(buf.Bytes()); body != nil {
+				attrs = append(attrs, "body", body)
 			}
 			switch {
 			case status >= 500:

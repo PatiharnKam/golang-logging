@@ -14,7 +14,9 @@
 package logging
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"log/slog"
 	"net/http"
 	"os"
@@ -101,4 +103,20 @@ func maskHeaders(h http.Header) map[string]string {
 		out[canon] = strings.Join(values, ",")
 	}
 	return out
+}
+
+// parseBody returns the body as a json.RawMessage so slog renders JSON
+// bodies as nested objects instead of escaped strings. Non-JSON content
+// is wrapped as a JSON string; empty input returns nil.
+func parseBody(b []byte) json.RawMessage {
+	b = bytes.TrimSpace(b)
+	if len(b) == 0 {
+		return nil
+	}
+	if json.Valid(b) {
+		return json.RawMessage(b)
+	}
+	// fallback: wrap เป็น JSON string
+	quoted, _ := json.Marshal(string(b))
+	return json.RawMessage(quoted)
 }
