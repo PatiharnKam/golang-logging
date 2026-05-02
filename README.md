@@ -1,4 +1,4 @@
-# PatiharnKam-logging
+# golang-logging
 
 Drop-in HTTP logging middleware for Gin and Echo. JSON output, correlation
 ID propagation, sensitive header masking — all preconfigured. No setup, no
@@ -7,7 +7,7 @@ options struct, no logger to wire up.
 ## Install
 
 ```bash
-go get github.com/PatiharnKam/PatiharnKam-logging
+go get github.com/PatiharnKam/golang-logging
 ```
 
 Requires Go 1.25 or newer.
@@ -19,7 +19,7 @@ Requires Go 1.25 or newer.
 ```go
 import (
     "github.com/gin-gonic/gin"
-    logging "github.com/PatiharnKam/PatiharnKam-logging"
+    logging "github.com/PatiharnKam/golang-logging"
 )
 
 func main() {
@@ -41,7 +41,7 @@ func main() {
 ```go
 import (
     "github.com/labstack/echo/v4"
-    logging "github.com/PatiharnKam/PatiharnKam-logging"
+    logging "github.com/PatiharnKam/golang-logging"
 )
 
 func main() {

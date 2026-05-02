@@ -1,4 +1,4 @@
-module github.com/PatiharnKam/PatiharnKam-logging
+module github.com/PatiharnKam/golang-logging
 
 go 1.25
 
